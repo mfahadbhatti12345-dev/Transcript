@@ -1,0 +1,640 @@
+/* ==========================================================================
+   Pharm-D Student Transcript Template — Clean 3-Column A4 & Excel Layout
+   ========================================================================== */
+
+:root {
+  --brand-blue: #0077b6;
+  --accent-red: #9b1c1c;
+  --border-dark: #111827;
+  --ui-bg: #f1f5f9;
+  --ui-panel: #ffffff;
+  --ui-border: #cbd5e1;
+  --ui-text: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   Top Action Toolbar
+   -------------------------------------------------------------------------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  background: #0f172a;
+  color: #f8fafc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar-brand h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.toolbar-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-excel {
+  background: #15803d;
+  color: #fff;
+}
+.btn-excel:hover {
+  background: #166534;
+}
+
+.btn-secondary {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+.btn-secondary:hover {
+  background: #334155;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #cbd5e1;
+  border-color: #475569;
+}
+.btn-ghost:hover {
+  background: #1e293b;
+}
+
+/* --------------------------------------------------------------------------
+   Workspace Split Layout
+   -------------------------------------------------------------------------- */
+.workspace {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px;
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+.editor-panel {
+  width: 390px;
+  flex: 0 0 390px;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  max-height: calc(100vh - 86px);
+  position: sticky;
+  top: 68px;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.editor-panel.is-hidden {
+  display: none;
+}
+
+.editor-section {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.editor-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.editor-section h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #fff;
+  color: #0f172a;
+}
+
+.req {
+  color: #dc2626;
+}
+
+.validation-box {
+  border-radius: 7px;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+  font-size: 11.5px;
+  border: 1px solid #fca5a5;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.validation-box.is-warning {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.validation-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.validation-list {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.validation-list li {
+  margin-bottom: 2px;
+}
+
+input.input-invalid {
+  border-color: #dc2626 !important;
+  background: #fef2f2 !important;
+  outline: 2px solid rgba(220, 38, 38, 0.2) !important;
+}
+
+.form-group input:focus {
+  outline: 2px solid rgba(21, 128, 61, 0.22);
+  border-color: #15803d;
+}
+
+.photo-upload-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.upload-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 10px;
+  border: 1px dashed #64748b;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.upload-btn:hover {
+  border-color: #15803d;
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.upload-btn input {
+  display: none;
+}
+
+.btn-remove-photo {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #fca5a5;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notice-box {
+  font-size: 11px;
+  color: #475569;
+  background: #f8fafc;
+  border-left: 3px solid #15803d;
+  padding: 7px 9px;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+.prof-accordion {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.prof-accordion summary {
+  cursor: pointer;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #f8fafc;
+  color: #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prof-accordion-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fff;
+}
+
+.course-edit-headers {
+  display: grid;
+  grid-template-columns: 1fr 58px 46px;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.course-edit-row {
+  display: grid;
+  grid-template-columns: 1fr 58px 46px;
+  gap: 6px;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.course-edit-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.course-fixed-label {
+  font-size: 11.5px;
+  color: #1e293b;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.course-max-fixed {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  text-align: center;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 4px 2px;
+}
+
+.course-edit-row input {
+  padding: 4px 6px;
+  font-size: 11.5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   A4 Sheet Preview Container (210mm x 297mm)
+   -------------------------------------------------------------------------- */
+.preview-stage {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 7mm;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.18);
+  font-family: "Times New Roman", "Calibri", serif;
+}
+
+.sheet-frame {
+  width: 100%;
+  border: 1.5pt solid var(--border-dark);
+  padding: 2mm;
+}
+
+/* --------------------------------------------------------------------------
+   Top Student Info Table + Student Photo (No Brandings)
+   -------------------------------------------------------------------------- */
+.top-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 27mm;
+  gap: 3mm;
+  align-items: stretch;
+  margin-bottom: 2.5mm;
+}
+
+.student-info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10pt;
+}
+
+.student-info-table td {
+  border: 0.6pt solid #cbd5e1;
+  padding: 1.2mm 2.5mm;
+  vertical-align: middle;
+}
+
+.info-label {
+  width: 26mm;
+  text-align: right;
+  font-weight: 700;
+  color: #000000;
+}
+
+.info-value {
+  text-align: center;
+  font-weight: 500;
+  color: #000000;
+}
+
+.photo-box {
+  width: 27mm;
+  min-height: 31mm;
+  border: 0.8pt solid #111827;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 7.5pt;
+  color: #64748b;
+  text-align: center;
+  padding: 2mm;
+}
+
+.transcript-banner {
+  background: var(--brand-blue);
+  color: #ffffff;
+  text-align: center;
+  font-family: "Calibri", "Arial", sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  padding: 1.1mm 2mm;
+  border: 0.75pt solid var(--border-dark);
+  margin-bottom: 1.8mm;
+}
+
+/* --------------------------------------------------------------------------
+   Main 3-Column Transcript Table (Academic Year | Name of Course | Total Marks)
+   -------------------------------------------------------------------------- */
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: "Calibri", "Arial", sans-serif;
+  font-size: 8pt;
+}
+
+.col-year { width: 17mm; }
+.col-course { width: 145mm; }
+.col-marks { width: 30mm; }
+
+.marks-table th,
+.marks-table td {
+  border: 0.6pt solid #111827;
+  padding: 0.65mm 1.5mm;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.marks-table thead th {
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+  background: #ffffff;
+  padding: 1.1mm 0.8mm;
+}
+
+.marks-table thead th:first-child {
+  font-size: 7.8pt;
+  padding: 1mm 0.5mm;
+}
+
+.prof-banner td {
+  background: var(--brand-blue);
+  color: #ffffff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 8.5pt;
+  letter-spacing: 0.35px;
+  padding: 0.9mm 1mm;
+}
+
+.year-cell {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0 !important;
+  background: #ffffff;
+}
+
+.year-rotated {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 7pt;
+  font-weight: 700;
+  color: var(--accent-red);
+  line-height: 1.15;
+  white-space: nowrap;
+  padding: 0.6mm 0;
+}
+
+.course-cell {
+  text-align: left;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.marks-cell {
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.prof-total-row td {
+  font-weight: 700;
+  font-size: 8.3pt;
+  padding: 0.8mm 1.5mm;
+}
+
+.prof-total-label {
+  text-align: right;
+  padding-right: 4mm !important;
+}
+
+.prof-total-val {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Footer: Student Signature Only + G. Total & Percentage
+   -------------------------------------------------------------------------- */
+.sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 6mm;
+  margin-top: 3.5mm;
+  font-family: "Calibri", "Arial", sans-serif;
+}
+
+.sig-block {
+  width: 58mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sig-line {
+  width: 100%;
+  border-bottom: 0.9pt solid #111827;
+  height: 10mm;
+}
+
+.sig-caption {
+  font-size: 8.5pt;
+  font-weight: 700;
+  margin-top: 1mm;
+  text-align: center;
+}
+
+.summary-table {
+  width: 56mm;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+}
+
+.summary-table td {
+  border: 0.7pt solid #111827;
+  padding: 1.2mm 2mm;
+}
+
+.summary-label {
+  font-weight: 700;
+  color: #1e3a8a;
+  width: 52%;
+}
+
+.summary-val {
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1180px) {
+  .workspace {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .editor-panel {
+    width: 100%;
+    max-width: 210mm;
+    position: static;
+    max-height: none;
+  }
+}

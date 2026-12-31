@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharm-D Student Transcript Template</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Top Control Bar -->
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <h1>Pharm-D Student Transcript Template</h1>
+      <span class="toolbar-badge">Excel (.xlsx) Export</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-secondary" id="toggleEditorBtn">Hide Editor</button>
+      <button type="button" class="btn btn-excel" id="exportExcelBtn">Download Excel (.xlsx)</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar Editor -->
+    <aside class="editor-panel" id="editorPanel">
+      <!-- Live Error / Validation Banner -->
+      <div class="validation-box" id="validationBox" role="alert" hidden>
+        <div class="validation-title" id="validationTitle"></div>
+        <ul class="validation-list" id="validationList"></ul>
+      </div>
+
+      <section class="editor-section">
+        <h2>Student Details</h2>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="studentName">Name <span class="req">*</span></label>
+            <input type="text" id="studentName" data-bind="student.name" placeholder="e.g. Ali Ahmad" />
+          </div>
+          <div class="form-group full">
+            <label for="fatherName">F. Name <span class="req">*</span></label>
+            <input type="text" id="fatherName" data-bind="student.fatherName" placeholder="e.g. Allah Wasaya" />
+          </div>
+          <div class="form-group full">
+            <label for="studentCnic">CNIC <span class="req">*</span></label>
+            <input type="text" id="studentCnic" data-bind="student.cnic" placeholder="e.g. 35102-5176853-3" />
+          </div>
+          <div class="form-group full">
+            <label for="regNo">Reg. No <span class="req">*</span></label>
+            <input type="text" id="regNo" data-bind="student.regNo" placeholder="e.g. 2020-jil-59" />
+          </div>
+        </div>
+
+        <div class="photo-upload-wrap">
+          <label class="upload-btn">
+            <span id="photoUploadLabel">Upload Student Photo (Original Quality)</span>
+            <input type="file" id="studentPhotoInput" accept="image/*" />
+          </label>
+          <button type="button" class="btn-remove-photo" id="removePhotoBtn" hidden>Remove</button>
+        </div>
+
+        <div class="notice-box">
+          File downloads as <strong id="filenamePreview">RegNo - Name.xlsx</strong>. Course names and max marks (<strong>4700</strong> total) are fixed—just enter your <strong>Obtained Marks</strong>.
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <h2>Enter Obtained Marks (5 Years)</h2>
+        <div id="profEditorsContainer"></div>
+      </section>
+    </aside>
+
+    <!-- Right A4 Preview Sheet -->
+    <section class="preview-stage">
+      <div class="a4-page" id="a4Page">
+        <div class="sheet-frame">
+          <!-- Top Student Info + Student Photo Only -->
+          <div class="top-info-grid">
+            <table class="student-info-table">
+              <tbody>
+                <tr>
+                  <td class="info-label">Name:</td>
+                  <td class="info-value" id="viewStudentName"></td>
+                </tr>
+                <tr>
+                  <td class="info-label">F. Name:</td>
+                  <td class="info-value" id="viewFatherName"></td>
+                </tr>
+                <tr>
+                  <td class="info-label">CNIC:</td>
+                  <td class="info-value" id="viewStudentCnic"></td>
+                </tr>
+                <tr>
+                  <td class="info-label">Reg. No</td>
+                  <td class="info-value" id="viewRegNo"></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="photo-box" id="studentPhotoBox">
+              <div class="photo-placeholder">Student Photo</div>
+            </div>
+          </div>
+
+          <!-- Transcript Title Banner -->
+          <div class="transcript-banner">TRANSCRIPT OF DOCTOR OF PHARMACY (Pharm-D)</div>
+
+          <!-- 3-Column Transcript Table -->
+          <table class="marks-table" id="transcriptTable">
+            <colgroup>
+              <col class="col-year" />
+              <col class="col-course" />
+              <col class="col-marks" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Academic<br />Year</th>
+                <th>Name of Course</th>
+                <th>Total Marks</th>
+              </tr>
+            </thead>
+            <tbody id="transcriptBody"></tbody>
+          </table>
+
+          <!-- Bottom: Student Signature + Auto-Calculated G. Total & Percentage -->
+          <div class="sheet-footer">
+            <div class="sig-block">
+              <div class="sig-line"></div>
+              <div class="sig-caption">Signature of Student</div>
+            </div>
+
+            <table class="summary-table">
+              <tbody>
+                <tr>
+                  <td class="summary-label">G. Total</td>
+                  <td class="summary-val" id="viewGrandTotal"></td>
+                </tr>
+                <tr>
+                  <td class="summary-label">Percentage</td>
+                  <td class="summary-val" id="viewPercentage"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
